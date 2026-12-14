@@ -64,7 +64,7 @@ import org.jdom2.Namespace;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
-import de.intranda.goobi.plugins.persistence.ArchiveManagementManager;
+import de.intranda.goobi.plugins.persistence.ArchiveRepositories;
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
 import de.sub.goobi.config.SafeXPathExpressionEngine;
@@ -444,7 +444,7 @@ public class BagcreationStepPlugin extends ExportMets implements IStepPluginVers
             // only store the node and its ancestors
 
             // find node in archive
-            List<Integer> nodeIds = ArchiveManagementManager.simpleSearch(archive.getRecordGroup().getId(), archiveIdFieldEad, archiveId);
+            List<Integer> nodeIds = ArchiveRepositories.getDefault().search(archive.getRecordGroup().getId(), archiveIdFieldEad, archiveId, null);
             // nodelist should contain one id
 
             IEadEntry currentEntry = null;
